@@ -18,7 +18,7 @@ HEADERS = {
 }
 
 
-def build_from_m3u(bd_time: str):
+def build_from_m3u(id_time: str):
     resp = requests.get(M3U_SOURCE_URL, headers=HEADERS, timeout=25)
     resp.raise_for_status()
     lines = resp.text.splitlines()
