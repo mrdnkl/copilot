@@ -1,0 +1,40 @@
+name: Sports Data Auto Update
+
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-sports:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Dependencies
+        run: pip install requests
+
+      - name: Run Sports Script
+        run: python Scripts/sports_playlist.py
+
+      - name: Commit and Push Sports Files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Sports_data.json Sports_data.m3u
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto update Sports_data.json and Sports_data.m3u"
+            git push
+          else
+            echo "No changes to Sports_data.json or Sports_data.m3u"
+          fi
