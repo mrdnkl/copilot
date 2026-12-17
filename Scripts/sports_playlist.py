@@ -9,8 +9,8 @@ M3U_SOURCE_URL = "https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and
 JSON_OUTPUT_FILE = "Sports_data.json"
 M3U_OUTPUT_FILE = "Sports_data.m3u"
 
-OWNER_NAME = "Shawon"
-TELEGRAM_LINK = "https://t.me/+VqDOF_-beaQyMWY1"
+OWNER_NAME = "Murid Nakal"
+TELEGRAM_LINK = "#"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0",
@@ -49,7 +49,7 @@ def build_from_m3u(bd_time: str):
         "# ==========================================",
         f"# Developed by: {OWNER_NAME}",
         f"# Telegram: {TELEGRAM_LINK}",
-        f"# Last Updated: {bd_time} (BD Time)",
+        f"# Last Updated: {id_time} (ID Time)",
         f"# Streams Count: {len(entries)}",
         "# ==========================================",
         "",
@@ -65,9 +65,9 @@ def build_from_m3u(bd_time: str):
 
 
 def update_sports():
-    bd_now = datetime.now(timezone(timedelta(hours=6)))
-    bd_time = bd_now.strftime("%Y-%m-%d %H:%M:%S")
-    json_time = bd_now.strftime("%I:%M:%S %p %d-%m-%Y")
+    id_now = datetime.now(timezone(timedelta(hours=7)))
+    id_time = id_now.strftime("%Y-%m-%d %H:%M:%S")
+    json_time = id_now.strftime("%I:%M:%S %p %d-%m-%Y")
 
     # 1. JSON ডেটা সিঙ্ক
     try:
@@ -84,22 +84,22 @@ def update_sports():
 
         with open(JSON_OUTPUT_FILE, "w", encoding="utf-8") as jf:
             json.dump(j_data, jf, indent=2, ensure_ascii=False)
-        print(f"Updated {JSON_OUTPUT_FILE} at {bd_time}")
+        print(f"Updated {JSON_OUTPUT_FILE} at {id_time}")
     except Exception as e:
         print(f"Warning while updating {JSON_OUTPUT_FILE}: {e}")
 
     # 2. M3U প্লেলিস্ট সিঙ্ক
     try:
-        m3u_content, count = build_from_m3u(bd_time)
+        m3u_content, count = build_from_m3u(id_time)
         if not m3u_content or count == 0:
-            print(f"No Sports stream entries found at {bd_time}; keeping existing file if present.")
+            print(f"No Sports stream entries found at {id_time}; keeping existing file if present.")
             if not os.path.exists(M3U_OUTPUT_FILE):
                 header_only = [
                     "#EXTM3U",
                     "# ==========================================",
                     f"# Developed by: {OWNER_NAME}",
                     f"# Telegram: {TELEGRAM_LINK}",
-                    f"# Last Updated: {bd_time} (BD Time)",
+                    f"# Last Updated: {id_time} (ID Time)",
                     "# Streams Count: 0",
                     "# ==========================================",
                     "",
@@ -111,7 +111,7 @@ def update_sports():
         with open(M3U_OUTPUT_FILE, "w", encoding="utf-8") as mf:
             mf.write(m3u_content)
 
-        print(f"Updated {M3U_OUTPUT_FILE} with {count} streams at {bd_time}")
+        print(f"Updated {M3U_OUTPUT_FILE} with {count} streams at {id_time}")
     except Exception as e:
         print(f"Warning while updating {M3U_OUTPUT_FILE}: {e}")
 
