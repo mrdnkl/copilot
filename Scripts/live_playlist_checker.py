@@ -2,10 +2,14 @@
 
 import os
 import re
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from http.client import HTTPException
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
 
 
 # Add any number of remote M3U, M3U8, or plain-text URL-list sources here.
@@ -17,12 +21,18 @@ PLAYLIST_SOURCES = [
 CATEGORY_ENABLED = {
     "sports": True,
     "news": False,
-    "entertainment": False,
+    "entertainment": True,
     "general": True,
 }
 
-OUTPUT_FILE = "live_sports.m3u"
+OUTPUT_DIRECTORY = "."
+COMBINED_OUTPUT_FILE = "live_combined.m3u"
 REQUEST_TIMEOUT = 25
+MAX_WORKERS = 12
+MAX_ATTEMPTS = 3
+RETRY_DELAY_SECONDS = 0.5
+MAX_HLS_MANIFEST_BYTES = 1024 * 1024
+RETRYABLE_HTTP_STATUSES = {408, 429, 500, 502, 503, 504}
 HEADERS = {
     "User-Agent": "Mozilla/5.0",
     "Cache-Control": "no-cache",
@@ -108,9 +118,45 @@ def parse_playlist(text):
 
 def _fetch_source(source_url):
     request = Request(source_url, headers=HEADERS)
-    with urlopen(request, timeout=REQUEST_TIMEOUT) as response:
-        text = response.read().decode("utf-8-sig", errors="replace")
+    _, _, body = _request_with_retries(request, read_source=True)
+    text = body.decode("utf-8-sig", errors="replace")
     return parse_playlist(text)
+
+
+def _request_with_retries(request, *, read_source=False, check_hls=False):
+    for attempt in range(MAX_ATTEMPTS):
+        try:
+            with urlopen(request, timeout=REQUEST_TIMEOUT) as response:
+                content_type = response.headers.get("Content-Type", "").lower()
+                is_hls = check_hls and (
+                    _is_hls_url(request.full_url) or "mpegurl" in content_type
+                )
+                if read_source:
+                    body = response.read()
+                elif is_hls:
+                    body = response.read(MAX_HLS_MANIFEST_BYTES)
+                else:
+                    body = b""
+                return response.status, content_type, body
+        except HTTPError as error:
+            if error.code not in RETRYABLE_HTTP_STATUSES or attempt == MAX_ATTEMPTS - 1:
+                raise
+            error.close()
+        except (URLError, TimeoutError, OSError, HTTPException):
+            if attempt == MAX_ATTEMPTS - 1:
+                raise
+        time.sleep(RETRY_DELAY_SECONDS * (attempt + 1))
+    raise RuntimeError("Request retry loop ended unexpectedly.")
+
+
+def _is_hls_url(stream_url):
+    return urlsplit(stream_url).path.lower().endswith(".m3u8")
+
+
+def _is_valid_hls_manifest(content):
+    text = content.decode("utf-8-sig", errors="replace")
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    return bool(lines and lines[0] == "#EXTM3U" and any(not line.startswith("#") for line in lines[1:]))
 
 
 def _stream_is_available(stream_url):
@@ -119,15 +165,14 @@ def _stream_is_available(stream_url):
         return False
 
     try:
-        request = Request(
-            stream_url,
-            headers={**HEADERS, "Range": "bytes=0-0"},
-        )
-        with urlopen(request, timeout=REQUEST_TIMEOUT) as response:
-            return response.status < 400
-    except HTTPError as error:
-        return error.code == 416
-    except (URLError, TimeoutError, OSError):
+        request = Request(stream_url, headers=HEADERS)
+        status, content_type, body = _request_with_retries(request, check_hls=True)
+        if _is_hls_url(stream_url) or "mpegurl" in content_type:
+            return _is_valid_hls_manifest(body)
+        return status < 400
+    except HTTPError:
+        return False
+    except (URLError, TimeoutError, OSError, HTTPException):
         return False
 
 
@@ -141,8 +186,61 @@ def _render_playlist(entries):
     return "\n".join(lines).rstrip() + "\n"
 
 
+def _write_outputs(entries):
+    output_contents = {}
+    for category, enabled in CATEGORY_ENABLED.items():
+        if not enabled:
+            continue
+        category_entries = [
+            entry for entry in entries if entry.category == category
+        ]
+        output_file = os.path.join(OUTPUT_DIRECTORY, f"live_{category}.m3u")
+        output_contents[output_file] = _render_playlist(category_entries)
+
+    combined_file = os.path.join(OUTPUT_DIRECTORY, COMBINED_OUTPUT_FILE)
+    output_contents[combined_file] = _render_playlist(entries)
+
+    os.makedirs(OUTPUT_DIRECTORY, exist_ok=True)
+    temporary_files = {}
+    try:
+        for output_file, content in output_contents.items():
+            with tempfile.NamedTemporaryFile(
+                mode="w",
+                encoding="utf-8",
+                dir=OUTPUT_DIRECTORY,
+                prefix=".live-playlist-",
+                suffix=".tmp",
+                delete=False,
+            ) as output:
+                temporary_files[output_file] = output.name
+                output.write(content)
+
+        for output_file, temporary_file in temporary_files.items():
+            os.replace(temporary_file, output_file)
+
+        for category, enabled in CATEGORY_ENABLED.items():
+            if enabled:
+                continue
+            obsolete_file = os.path.join(OUTPUT_DIRECTORY, f"live_{category}.m3u")
+            if os.path.exists(obsolete_file):
+                os.remove(obsolete_file)
+    finally:
+        for temporary_file in temporary_files.values():
+            if os.path.exists(temporary_file):
+                os.remove(temporary_file)
+
+    for category, enabled in CATEGORY_ENABLED.items():
+        if not enabled:
+            continue
+        output_file = os.path.join(OUTPUT_DIRECTORY, f"live_{category}.m3u")
+        count = sum(entry.category == category for entry in entries)
+        print(f"Wrote {count} streams to {output_file}")
+    print(f"Wrote {len(entries)} streams to {combined_file}")
+
+
 def check_playlists():
     candidates = []
+    failed_sources = []
     for source_url in PLAYLIST_SOURCES:
         try:
             source_entries = _fetch_source(source_url)
@@ -154,21 +252,25 @@ def check_playlists():
             print(f"Read {len(source_entries)} entries from {source_url}")
         except (HTTPError, URLError, TimeoutError, OSError) as error:
             print(f"Warning: could not read {source_url}: {error}")
+            failed_sources.append(source_url)
 
-    available = []
-    for entry in candidates:
-        if _stream_is_available(entry.url):
-            available.append(entry)
-        else:
-            print(f"Unavailable stream: {entry.url}")
+    if failed_sources:
+        print("Playlist outputs were left unchanged because one or more sources failed.")
+        return 1
+
+    unique_urls = list(dict.fromkeys(entry.url for entry in candidates))
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        availability = dict(zip(unique_urls, executor.map(_stream_is_available, unique_urls)))
+
+    available = [entry for entry in candidates if availability[entry.url]]
+    for stream_url in unique_urls:
+        if not availability[stream_url]:
+            print(f"Unavailable stream: {stream_url}")
 
     if not available:
-        print("No enabled, reachable streams found; existing output was left unchanged.")
-        return 0
+        print("No enabled, reachable streams found; writing empty playlists to clear stale entries.")
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as output:
-        output.write(_render_playlist(available))
-    print(f"Wrote {len(available)} reachable streams to {OUTPUT_FILE}")
+    _write_outputs(available)
     return len(available)
 
 

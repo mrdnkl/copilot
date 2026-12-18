@@ -1,5 +1,8 @@
+import os
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
+from urllib.error import URLError
 
 import live_playlist_checker as checker
 
@@ -42,21 +45,138 @@ https://example.test/news
 
 class AvailabilityTests(unittest.TestCase):
     @patch.object(checker, "urlopen")
-    def test_checks_http_streams_with_a_small_range_request(self, urlopen):
+    def test_checks_http_streams_without_downloading_the_body(self, urlopen):
         response = Mock(status=206)
+        response.headers = {}
         urlopen.return_value.__enter__.return_value = response
 
         self.assertTrue(checker._stream_is_available("https://example.test/live"))
 
         request = urlopen.call_args.args[0]
         self.assertEqual(request.full_url, "https://example.test/live")
-        self.assertEqual(request.get_header("Range"), "bytes=0-0")
+        self.assertIsNone(request.get_header("Range"))
         self.assertEqual(urlopen.call_args.kwargs["timeout"], checker.REQUEST_TIMEOUT)
+
+    @patch.object(checker.time, "sleep")
+    @patch.object(checker, "urlopen")
+    def test_retries_transient_network_errors(self, urlopen, sleep):
+        response = Mock(status=200)
+        response.headers = {}
+        urlopen.side_effect = [URLError("temporary"), Mock(
+            __enter__=Mock(return_value=response),
+            __exit__=Mock(return_value=False),
+        )]
+
+        self.assertTrue(checker._stream_is_available("https://example.test/live"))
+        self.assertEqual(urlopen.call_count, 2)
+        sleep.assert_called_once_with(checker.RETRY_DELAY_SECONDS)
+
+    @patch.object(checker, "urlopen")
+    def test_hls_probe_requires_a_valid_manifest_with_a_stream_uri(self, urlopen):
+        response = Mock(status=200)
+        response.headers = {"Content-Type": "application/vnd.apple.mpegurl"}
+        response.read.return_value = b"#EXTM3U\n#EXT-X-VERSION:3\n"
+        urlopen.return_value.__enter__.return_value = response
+
+        self.assertFalse(checker._stream_is_available("https://example.test/live"))
+
+        response.read.return_value = b"#EXTM3U\n#EXTINF:5,\nsegment.ts\n"
+        self.assertTrue(checker._stream_is_available("https://example.test/live"))
 
     @patch.object(checker, "urlopen")
     def test_rejects_non_http_streams_without_requesting_them(self, urlopen):
         self.assertFalse(checker._stream_is_available("file:///etc/passwd"))
         urlopen.assert_not_called()
+
+
+class OutputTests(unittest.TestCase):
+    def test_writes_enabled_category_playlists_and_combined_playlist(self):
+        sports = checker.PlaylistEntry(
+            extinf='#EXTINF:-1 group-title="Sports",Live Sports',
+            directives=("#KODIPROP:example=value",),
+            url="https://example.test/sports",
+            category="sports",
+        )
+        news = checker.PlaylistEntry(
+            extinf='#EXTINF:-1 group-title="News",Daily News',
+            directives=(),
+            url="https://example.test/news",
+            category="news",
+        )
+
+        with tempfile.TemporaryDirectory() as output_dir:
+            obsolete_path = os.path.join(output_dir, "live_entertainment.m3u")
+            with open(obsolete_path, "w", encoding="utf-8") as output:
+                output.write("stale")
+            with (
+                patch.object(checker, "OUTPUT_DIRECTORY", output_dir),
+                patch.dict(
+                    checker.CATEGORY_ENABLED,
+                    {"sports": True, "news": True, "entertainment": False, "general": False},
+                    clear=True,
+                ),
+            ):
+                checker._write_outputs([sports, news])
+
+            with open(os.path.join(output_dir, "live_sports.m3u"), encoding="utf-8") as output:
+                sports_playlist = output.read()
+            with open(os.path.join(output_dir, "live_news.m3u"), encoding="utf-8") as output:
+                news_playlist = output.read()
+            with open(os.path.join(output_dir, "live_combined.m3u"), encoding="utf-8") as output:
+                combined_playlist = output.read()
+
+        self.assertIn("https://example.test/sports", sports_playlist)
+        self.assertNotIn("https://example.test/news", sports_playlist)
+        self.assertIn("https://example.test/news", news_playlist)
+        self.assertIn("https://example.test/sports", combined_playlist)
+        self.assertIn("https://example.test/news", combined_playlist)
+        self.assertIn("#KODIPROP:example=value", combined_playlist)
+        self.assertFalse(os.path.exists(obsolete_path))
+
+    def test_check_deduplicates_stream_checks_and_writes_empty_playlists(self):
+        entry = checker.PlaylistEntry(
+            extinf="#EXTINF:-1,Channel",
+            directives=(),
+            url="https://example.test/live",
+            category="sports",
+        )
+
+        with tempfile.TemporaryDirectory() as output_dir:
+            with (
+                patch.object(checker, "OUTPUT_DIRECTORY", output_dir),
+                patch.object(checker, "PLAYLIST_SOURCES", ["first", "second"]),
+                patch.object(checker, "_fetch_source", return_value=[entry]),
+                patch.object(checker, "_stream_is_available", return_value=True) as probe,
+                patch.dict(
+                    checker.CATEGORY_ENABLED,
+                    {"sports": True, "news": False},
+                    clear=True,
+                ),
+            ):
+                self.assertEqual(checker.check_playlists(), 2)
+
+            probe.assert_called_once_with(entry.url)
+            with open(os.path.join(output_dir, "live_combined.m3u"), encoding="utf-8") as output:
+                self.assertEqual(
+                    output.read().count("https://example.test/live"),
+                    2,
+                )
+
+    def test_source_failure_does_not_overwrite_existing_outputs(self):
+        with tempfile.TemporaryDirectory() as output_dir:
+            output_path = os.path.join(output_dir, "live_combined.m3u")
+            with open(output_path, "w", encoding="utf-8") as output:
+                output.write("preserve")
+
+            with (
+                patch.object(checker, "OUTPUT_DIRECTORY", output_dir),
+                patch.object(checker, "PLAYLIST_SOURCES", ["broken"]),
+                patch.object(checker, "_fetch_source", side_effect=URLError("offline")),
+            ):
+                self.assertEqual(checker.check_playlists(), 1)
+
+            with open(output_path, encoding="utf-8") as output:
+                self.assertEqual(output.read(), "preserve")
 
 
 if __name__ == "__main__":
