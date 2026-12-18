@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 # Add any number of remote M3U, M3U8, or plain-text URL-list sources here.
 PLAYLIST_SOURCES = [
-    "https://iptv-org.github.io/iptv/categories/sports.m3u",
+    "https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/refs/heads/main/Sports_data.m3u",
 ]
 
 # Set each category to True to include it or False to exclude it.
@@ -18,7 +18,7 @@ CATEGORY_ENABLED = {
     "sports": True,
     "news": False,
     "entertainment": False,
-    "general": False,
+    "general": True,
 }
 
 OUTPUT_FILE = "live_sports.m3u"
