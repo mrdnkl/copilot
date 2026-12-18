@@ -58,6 +58,16 @@ https://example.test/soccer
 
         self.assertEqual([entry.category for entry in entries], ["sports"] * 4)
 
+    def test_request_url_encodes_accented_paths_and_idn_hosts(self):
+        normalized = checker._request_url(
+            "https://café.example/live/acción.m3u8?channel=José"
+        )
+
+        self.assertEqual(
+            normalized,
+            "https://xn--caf-dma.example/live/acci%C3%B3n.m3u8?channel=Jos%C3%A9",
+        )
+
 
 class AvailabilityTests(unittest.TestCase):
     @patch.object(checker, "urlopen")
@@ -103,6 +113,22 @@ class AvailabilityTests(unittest.TestCase):
     def test_rejects_non_http_streams_without_requesting_them(self, urlopen):
         self.assertFalse(checker._stream_is_available("file:///etc/passwd"))
         urlopen.assert_not_called()
+
+    @patch.object(checker, "urlopen")
+    def test_stream_probe_requests_percent_encoded_accented_path(self, urlopen):
+        response = Mock(status=200)
+        response.headers = {}
+        urlopen.return_value.__enter__.return_value = response
+
+        self.assertTrue(
+            checker._stream_is_available("https://example.test/live/acción")
+        )
+
+        request = urlopen.call_args.args[0]
+        self.assertEqual(
+            request.full_url,
+            "https://example.test/live/acci%C3%B3n",
+        )
 
 
 class OutputTests(unittest.TestCase):

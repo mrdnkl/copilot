@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from http.client import HTTPException
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 
@@ -122,8 +122,32 @@ def parse_playlist(text):
     return _parse_text_urls(text)
 
 
+def _request_url(url):
+    parsed = urlsplit(url)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        raise ValueError(f"Unsupported URL: {url!r}")
+
+    hostname = parsed.hostname.encode("idna").decode("ascii")
+    if ":" in hostname:
+        hostname = f"[{hostname}]"
+
+    userinfo = ""
+    if parsed.username is not None:
+        userinfo = quote(parsed.username, safe="")
+        if parsed.password is not None:
+            userinfo += f":{quote(parsed.password, safe='')}"
+        userinfo += "@"
+    port = f":{parsed.port}" if parsed.port is not None else ""
+    netloc = f"{userinfo}{hostname}{port}"
+
+    path = quote(parsed.path, safe="/%:@!$&'()*+,;=-._~")
+    query = quote(parsed.query, safe="/?@!$&'()*+,;=-._~%")
+    fragment = quote(parsed.fragment, safe="/?@!$&'()*+,;=-._~%")
+    return urlunsplit((parsed.scheme, netloc, path, query, fragment))
+
+
 def _fetch_source(source_url):
-    request = Request(source_url, headers=HEADERS)
+    request = Request(_request_url(source_url), headers=HEADERS)
     _, _, body = _request_with_retries(request, read_source=True)
     text = body.decode("utf-8-sig", errors="replace")
     return parse_playlist(text)
@@ -171,7 +195,7 @@ def _stream_is_available(stream_url):
         return False
 
     try:
-        request = Request(stream_url, headers=HEADERS)
+        request = Request(_request_url(stream_url), headers=HEADERS)
         status, content_type, body = _request_with_retries(request, check_hls=True)
         if _is_hls_url(stream_url) or "mpegurl" in content_type:
             return _is_valid_hls_manifest(body)
