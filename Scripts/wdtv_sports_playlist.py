@@ -4,7 +4,7 @@ import os
 import requests
 
 JSON_SOURCE_URL = "https://api.wdtv.app/api/free/events"
-M3U_SOURCE_URL = "https://api.wdtv.app/v/libre/M2YbB3dBnKNP.m3u"
+M3U_SOURCE_URL = "https://fancy-poetry-00f7.mrdnkl.workers.dev/live/events.m3u"
 
 JSON_OUTPUT_FILE = "Sports_data_wdtv.json"
 M3U_OUTPUT_FILE = "Sports_data_wdtv.m3u"
@@ -15,7 +15,7 @@ TELEGRAM_LINK = "#"
 HEADERS = {
     "User-Agent": "Mozilla/5.0",
     "Cache-Control": "no-cache",
-    "Referer": "https://wdtv.app/", 
+    # "Referer": "https://wdtv.app/", 
 }
 
 
