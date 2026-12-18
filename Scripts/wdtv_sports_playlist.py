@@ -34,12 +34,12 @@ def check_stream_url(url: str):
             content_type = resp.headers.get("Content-Type", "").lower()
             preview = resp.raw.read(8192, decode_content=True)
 
-        has_iframe = re.search(rb"<\\s*iframe\\b", preview, re.IGNORECASE) is not None
+        has_iframe = re.search(rb"<\s*iframe\b", preview, re.IGNORECASE) is not None
         looks_like_html = (
             "text/html" in content_type
             or "application/xhtml+xml" in content_type
             or re.search(
-                rb"<\\s*(?:!doctype\\s+html|html\\b|iframe\\b)",
+                rb"<\s*(?:!doctype\s+html|html\b|iframe\b)",
                 preview,
                 re.IGNORECASE,
             ) is not None
