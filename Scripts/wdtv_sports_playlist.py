@@ -15,6 +15,7 @@ TELEGRAM_LINK = "#"
 HEADERS = {
     "User-Agent": "Mozilla/5.0",
     "Cache-Control": "no-cache",
+    "Referer": "https://wdtv.app/", 
 }
 
 
