@@ -25,6 +25,13 @@ CATEGORY_ENABLED = {
     "general": True,
 }
 
+# Match these terms in group-title first, then fall back to the channel name.
+CATEGORY_KEYWORDS = {
+    "sports": ("sports", "football", "cricket", "tennis", "soccer"),
+    "news": ("news",),
+    "entertainment": ("entertainment",),
+}
+
 OUTPUT_DIRECTORY = "."
 COMBINED_OUTPUT_FILE = "live_combined.m3u"
 REQUEST_TIMEOUT = 25
@@ -49,16 +56,15 @@ class PlaylistEntry:
 
 def _category_for(extinf):
     match = re.search(r'group-title="([^"]*)"', extinf, re.IGNORECASE)
-    if match:
-        group = match.group(1).strip().lower()
-        for category in CATEGORY_ENABLED:
-            if category != "general" and category in group:
-                return category
-
+    group = match.group(1).strip().lower() if match else ""
     title = extinf.partition(",")[2].lower()
-    for category in CATEGORY_ENABLED:
-        if category != "general" and category in title:
-            return category
+    for text in (group, title):
+        for category, keywords in CATEGORY_KEYWORDS.items():
+            if any(
+                re.search(rf"(?<!\w){re.escape(keyword)}(?!\w)", text)
+                for keyword in keywords
+            ):
+                return category
     return "general"
 
 

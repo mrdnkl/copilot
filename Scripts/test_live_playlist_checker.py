@@ -42,6 +42,22 @@ https://example.test/news
         self.assertEqual(entries[0].url, "https://example.test/channel.m3u8")
         self.assertEqual(entries[0].category, "general")
 
+    def test_sport_names_in_group_title_map_to_sports_category(self):
+        playlist = """#EXTM3U
+#EXTINF:-1 group-title="Football",Match 1
+https://example.test/football
+#EXTINF:-1 group-title="Cricket HD",Match 2
+https://example.test/cricket
+#EXTINF:-1 group-title="Tennis",Match 3
+https://example.test/tennis
+#EXTINF:-1 group-title="Soccer",Match 4
+https://example.test/soccer
+"""
+
+        entries = checker.parse_playlist(playlist)
+
+        self.assertEqual([entry.category for entry in entries], ["sports"] * 4)
+
 
 class AvailabilityTests(unittest.TestCase):
     @patch.object(checker, "urlopen")
