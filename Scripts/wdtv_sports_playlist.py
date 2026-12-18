@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta, timezone
 import json
 import os
+import re
 import requests
 
 JSON_SOURCE_URL = "https://api.wdtv.app/api/free/events"
@@ -17,6 +18,42 @@ HEADERS = {
     "Cache-Control": "no-cache",
     "Referer": "https://wdtv.app/", 
 }
+
+
+def check_stream_url(url: str):
+    try:
+        with requests.get(
+            url,
+            headers=HEADERS,
+            timeout=15,
+            stream=True,
+            allow_redirects=True,
+        ) as resp:
+            final_url = resp.url
+            resp.raise_for_status()
+            content_type = resp.headers.get("Content-Type", "").lower()
+            preview = resp.raw.read(8192, decode_content=True)
+
+        has_iframe = re.search(rb"<\\s*iframe\\b", preview, re.IGNORECASE) is not None
+        looks_like_html = (
+            "text/html" in content_type
+            or "application/xhtml+xml" in content_type
+            or re.search(
+                rb"<\\s*(?:!doctype\\s+html|html\\b|iframe\\b)",
+                preview,
+                re.IGNORECASE,
+            ) is not None
+        )
+        if looks_like_html:
+            if has_iframe:
+                return False, "HTML page containing an iframe", final_url
+            return False, "HTML page instead of a stream", final_url
+        if not preview:
+            return False, "empty response", final_url
+
+        return True, "non-HTML response", final_url
+    except requests.RequestException as exc:
+        return False, str(exc), url
 
 
 def build_from_m3u(id_time: str):
@@ -42,6 +79,15 @@ def build_from_m3u(id_time: str):
             current_extinf = None
             extra_props = []
 
+    checked_entries = []
+    for extinf, props, url in entries:
+        is_stream, reason, final_url = check_stream_url(url)
+        if is_stream:
+            checked_entries.append((extinf, props, url))
+        else:
+            print(f"Skipping M3U URL {url}: {reason} (after redirects: {final_url})")
+
+    entries = checked_entries
     if not entries:
         return None, 0
 
