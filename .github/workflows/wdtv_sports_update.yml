@@ -1,8 +1,8 @@
-name: Sports Data Auto Update
+name: Wdtv Sports Data Auto Update
 
 on:
   schedule:
-    - cron: '0 */3 * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 permissions:
