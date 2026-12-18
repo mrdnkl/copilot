@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 # Add any number of remote M3U, M3U8, or plain-text URL-list sources here.
 PLAYLIST_SOURCES = [
     "https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/refs/heads/main/Sports_data.m3u",
+    "https://raw.githubusercontent.com/Zaman-Topu/Ip-tv-Collection/main/FINAL_IPTV_ACTIVE.m3u",
 ]
 
 # Set each category to True to include it or False to exclude it.
