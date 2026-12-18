@@ -1,17 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-18T21:07:10.974Z",
+  "updated_at": "2026-12-18T21:18:22.802Z",
   "events": [
-    {
-      "id": "EHFE3aXeqLtY",
-      "title": "Telstar vs Willem II",
-      "category": "Eredivisie",
-      "starts_at": "2026-12-18T19:00:00.000Z",
-      "ends_at": "2026-12-18T21:15:00.000Z",
-      "poster": "https://web.wdtv.app/api/stream/poster/UHAzxeQNJRzKB2Oj8l5yhk.png?d=eyJ0aXRsZSI6IlRlbHN0YXIgdnMgV2lsbGVtIElJIiwic3RhcnRzIjoiMjAyNi0xMi0xOFQxOTowMDowMC4wMDBaIiwibGVhZ3VlIjoiRXJlZGl2aXNpZSIsImhvbWUiOnsibmFtZSI6IlRlbHN0YXIiLCJhYmJyIjoiVEVMIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9zb2NjZXIvNTAwLzM3MzUucG5nIn0sImF3YXkiOnsibmFtZSI6IldpbGxlbSBJSSIsImFiYnIiOiJXSUwiLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL3NvY2Nlci81MDAvMTU2LnBuZyJ9fQ&h=UKMr7vjOpe_-fsdxTUdjSp",
-      "iframe": "https://web.wdtv.app/embed/v/EHFE3aXeqLtY",
-      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/EHFE3aXeqLtY\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
-    },
     {
       "id": "PAWAvJK6gibt",
       "title": "FC Bayern Munich vs SV Werder Bremen",
@@ -615,5 +605,5 @@
   ],
   "owner": "Murid Nakal",
   "telegram_channel": "#",
-  "last_update_time": "04:07:10 AM 19-12-2026"
+  "last_update_time": "04:18:21 AM 19-12-2026"
 }
