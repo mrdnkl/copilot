@@ -69,7 +69,7 @@ def update_sports():
     id_time = id_now.strftime("%Y-%m-%d %H:%M:%S")
     json_time = id_now.strftime("%I:%M:%S %p %d-%m-%Y")
 
-    # 1. JSON ডেটা সিঙ্ক
+    # 1. JSON PLAYLIST
     try:
         j_resp = requests.get(JSON_SOURCE_URL, headers=HEADERS, timeout=30)
         j_resp.raise_for_status()
@@ -78,7 +78,7 @@ def update_sports():
         if isinstance(j_data, dict):
             j_data["owner"] = OWNER_NAME
             j_data["telegram_channel"] = TELEGRAM_LINK
-            j_data["last_update_time"] = json_time
+            j_data["last_update_time"] = json_time (ID Time) 
         elif isinstance(j_data, list) and not j_data:
             raise ValueError("Source JSON list is empty.")
 
@@ -88,7 +88,7 @@ def update_sports():
     except Exception as e:
         print(f"Warning while updating {JSON_OUTPUT_FILE}: {e}")
 
-    # 2. M3U প্লেলিস্ট সিঙ্ক
+    # 2. M3U PLAYLIST
     try:
         m3u_content, count = build_from_m3u(id_time)
         if not m3u_content or count == 0:
