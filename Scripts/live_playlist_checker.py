@@ -14,14 +14,14 @@ from urllib.request import Request, urlopen
 
 # Add any number of remote M3U, M3U8, or plain-text URL-list sources here.
 PLAYLIST_SOURCES = [
-    "https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/refs/heads/main/Sports_data.m3u",
+    "https://raw.githubusercontent.com/mrdnkl/1ptv-curated/refs/heads/main/FINAL_IPTV_ACTIVE.m3u",
 ]
 
 # Set each category to True to include it or False to exclude it.
 CATEGORY_ENABLED = {
     "sports": True,
     "news": False,
-    "entertainment": True,
+    "entertainment": False,
     "general": True,
 }
 
