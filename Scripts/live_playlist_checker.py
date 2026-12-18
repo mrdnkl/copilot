@@ -18,8 +18,8 @@ PLAYLIST_SOURCES = [
 CATEGORY_ENABLED = {
     "sports": True,
     "news": False,
-    "entertainment": True,
-    "general": True,
+    "entertainment": False,
+    "general": False,
 }
 
 OUTPUT_FILE = "live_sports.m3u"
