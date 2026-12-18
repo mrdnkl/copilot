@@ -2,7 +2,7 @@ import requests
 from datetime import datetime
 
 API_URL = "https://api.ppv.st/api/streams"
-OUTPUT = "PPV_IFRAME.m3u"
+OUTPUT = "ppv_event.m3u"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0"
