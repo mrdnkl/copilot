@@ -1,17 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-19T05:25:15.746Z",
+  "updated_at": "2026-12-19T11:45:18.614Z",
   "events": [
-    {
-      "id": "9dHMLYVZ9vce",
-      "title": "New York Islanders vs Vegas Golden Knights",
-      "category": "NHL",
-      "starts_at": "2026-12-19T03:00:00.000Z",
-      "ends_at": "2026-12-19T05:45:00.000Z",
-      "poster": "https://web.wdtv.app/api/stream/poster/2135cSjj0S_TdOCkj3LmuT.png?d=eyJ0aXRsZSI6Ik5ldyBZb3JrIElzbGFuZGVycyB2cyBWZWdhcyBHb2xkZW4gS25pZ2h0cyIsInN0YXJ0cyI6IjIwMjYtMTItMTlUMDM6MDA6MDAuMDAwWiIsImxlYWd1ZSI6Ik5ITCIsImhvbWUiOnsibmFtZSI6IlZlZ2FzIEdvbGRlbiBLbmlnaHRzIiwiYWJiciI6IlZHSyIsImxvZ28iOiJodHRwczovL2EuZXNwbmNkbi5jb20vaS90ZWFtbG9nb3MvbmhsLzUwMC92Z2sucG5nIn0sImF3YXkiOnsibmFtZSI6Ik5ldyBZb3JrIElzbGFuZGVycyIsImFiYnIiOiJOWUkiLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL25obC81MDAvbnlpLnBuZyJ9fQ&h=z7OHSdhil8qlDPAVgyg1S-",
-      "iframe": "https://web.wdtv.app/embed/v/9dHMLYVZ9vce",
-      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/9dHMLYVZ9vce\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
-    },
     {
       "id": "9KwtPy2UX2UZ",
       "title": "Konyaspor vs Eyupspor",
@@ -335,5 +325,5 @@
   ],
   "owner": "Murid Nakal",
   "telegram_channel": "#",
-  "last_update_time": "12:25:15 PM 19-12-2026"
+  "last_update_time": "06:45:17 PM 19-12-2026"
 }
