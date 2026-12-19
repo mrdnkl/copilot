@@ -1,4 +1,4 @@
-name: Live Playlist Check
+name: Live Playlist Checker
 
 on:
   schedule:
