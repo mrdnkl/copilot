@@ -1,97 +1,7 @@
 {
   "ok": true,
-  "updated_at": "2026-12-19T11:45:18.614Z",
+  "updated_at": "2026-12-19T16:48:43.002Z",
   "events": [
-    {
-      "id": "9KwtPy2UX2UZ",
-      "title": "Konyaspor vs Eyupspor",
-      "category": "Turkish Super League",
-      "starts_at": "2026-12-19T10:30:00.000Z",
-      "ends_at": "2026-12-19T12:45:00.000Z",
-      "poster": "https://web.wdtv.app/api/stream/poster/mo1aRB55ClG4gc4ElplLA_.png?d=eyJ0aXRsZSI6Iktvbnlhc3BvciB2cyBFeXVwc3BvciIsInN0YXJ0cyI6IjIwMjYtMTItMTlUMTA6MzA6MDAuMDAwWiIsImxlYWd1ZSI6IlN1cGVyIExpZyIsImhvbWUiOnsibmFtZSI6Iktvbnlhc3BvciIsImFiYnIiOiJLTlkiLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL3NvY2Nlci81MDAvNzY0OC5wbmcifSwiYXdheSI6eyJuYW1lIjoiRXl1cHNwb3IiLCJhYmJyIjoiRVlVIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9zb2NjZXIvNTAwLzIwNzI5LnBuZyJ9fQ&h=r5ZbxDrNnguJOAS5I0IVre",
-      "iframe": "https://web.wdtv.app/embed/v/9KwtPy2UX2UZ",
-      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/9KwtPy2UX2UZ\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
-    },
-    {
-      "id": "S9cxSJyNyUXj",
-      "title": "Les Ulis vs AS Saint-Ouen L'Aumône",
-      "category": "Coupe de France",
-      "starts_at": "2026-12-19T12:00:00.000Z",
-      "ends_at": "2026-12-19T14:15:00.000Z",
-      "poster": "https://web.wdtv.app/api/stream/poster/GgKyxu15mJHuFBe-jWoWAT.png?d=eyJ0aXRsZSI6IkxlcyBVbGlzIHZzIEFTIFNhaW50LU91ZW4gTCdBdW3DtG5lIiwic3RhcnRzIjoiMjAyNi0xMi0xOVQxMjowMDowMC4wMDBaIiwibGVhZ3VlIjoiQ291cGUgZGUgRnJhbmNlIiwiaG9tZSI6eyJuYW1lIjoiTGVzIFVsaXMiLCJhYmJyIjoiVUxTIiwibG9nbyI6bnVsbH0sImF3YXkiOnsibmFtZSI6IlN0LU91ZW4gTCdBdSIsImFiYnIiOiJTVE8iLCJsb2dvIjpudWxsfX0&h=mLuCkhQaWrKGgh9hiiYOJk",
-      "iframe": "https://web.wdtv.app/embed/v/S9cxSJyNyUXj",
-      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/S9cxSJyNyUXj\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
-    },
-    {
-      "id": "FWHp8zNgBHwX",
-      "title": "Brentford vs Newcastle",
-      "category": "Premier League",
-      "starts_at": "2026-12-19T12:30:00.000Z",
-      "ends_at": "2026-12-19T14:45:00.000Z",
-      "poster": "https://web.wdtv.app/api/stream/poster/u51SAMEU-g9smBfUF5N7z_.png?d=eyJ0aXRsZSI6IkJyZW50Zm9yZCB2cyBOZXdjYXN0bGUiLCJzdGFydHMiOiIyMDI2LTEyLTE5VDEyOjMwOjAwLjAwMFoiLCJsZWFndWUiOiJQcmVtaWVyIExlYWd1ZSIsImhvbWUiOnsibmFtZSI6IkJyZW50Zm9yZCIsImFiYnIiOiJCUkUiLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL3NvY2Nlci81MDAvMzM3LnBuZyJ9LCJhd2F5Ijp7Im5hbWUiOiJOZXdjYXN0bGUiLCJhYmJyIjoiTkVXIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9zb2NjZXIvNTAwLzM2MS5wbmcifX0&h=SkjXvhlmUV3fBJgfxj8nqx",
-      "iframe": "https://web.wdtv.app/embed/v/FWHp8zNgBHwX",
-      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/FWHp8zNgBHwX\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
-    },
-    {
-      "id": "uE9A8We29LHm",
-      "title": "Sevilla FC vs Racing Santander",
-      "category": "La Liga EA Sports",
-      "starts_at": "2026-12-19T13:00:00.000Z",
-      "ends_at": "2026-12-19T15:15:00.000Z",
-      "poster": "https://web.wdtv.app/api/stream/poster/fDIsOY4AMZfhyZw-Lt7lPQ.png?d=eyJ0aXRsZSI6IlNldmlsbGEgRkMgdnMgUmFjaW5nIFNhbnRhbmRlciIsInN0YXJ0cyI6IjIwMjYtMTItMTlUMTM6MDA6MDAuMDAwWiIsImxlYWd1ZSI6IkxhTGlnYSIsImhvbWUiOnsibmFtZSI6IlNldmlsbGEiLCJhYmJyIjoiU0VWIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9zb2NjZXIvNTAwLzI0My5wbmcifSwiYXdheSI6eyJuYW1lIjoiUmFjaW5nIiwiYWJiciI6IlJBQyIsImxvZ28iOiJodHRwczovL2EuZXNwbmNkbi5jb20vaS90ZWFtbG9nb3Mvc29jY2VyLzUwMC84Ny5wbmcifX0&h=36adFrGxG0gRU2q3mEBYnM",
-      "iframe": "https://web.wdtv.app/embed/v/uE9A8We29LHm",
-      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/uE9A8We29LHm\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
-    },
-    {
-      "id": "Bi3KXV47n7RB",
-      "title": "İstanbul Başakşehir FK vs Erzurumspor FK",
-      "category": "Turkish Super League",
-      "starts_at": "2026-12-19T13:00:00.000Z",
-      "ends_at": "2026-12-19T15:15:00.000Z",
-      "poster": "https://web.wdtv.app/api/stream/poster/IRgU4jahfWelvGe4KMQSZp.png?d=eyJ0aXRsZSI6IsSwc3RhbmJ1bCBCYcWfYWvFn2VoaXIgRksgdnMgRXJ6dXJ1bXNwb3IgRksiLCJzdGFydHMiOiIyMDI2LTEyLTE5VDEzOjAwOjAwLjAwMFoiLCJsZWFndWUiOiJTdXBlciBMaWciLCJob21lIjp7Im5hbWUiOiJJc3RhbmJ1bCBCQiIsImFiYnIiOiJJQkZLIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9zb2NjZXIvNTAwLzc5MTQucG5nIn0sImF3YXkiOnsibmFtZSI6IkVyenVydW0iLCJhYmJyIjoiRVJaIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9zb2NjZXIvNTAwLzE5MjY3LnBuZyJ9fQ&h=cXafzhLxR_BANXkTMKXwdd",
-      "iframe": "https://web.wdtv.app/embed/v/Bi3KXV47n7RB",
-      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/Bi3KXV47n7RB\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
-    },
-    {
-      "id": "iDzx5kNJHxNW",
-      "title": "Sassuolo vs Parma",
-      "category": "Italian Serie A",
-      "starts_at": "2026-12-19T14:00:00.000Z",
-      "ends_at": "2026-12-19T16:15:00.000Z",
-      "poster": "https://web.wdtv.app/api/stream/poster/-4cwopZMGk17IoWKG_F-rH.png?d=eyJ0aXRsZSI6IlNhc3N1b2xvIHZzIFBhcm1hIiwic3RhcnRzIjoiMjAyNi0xMi0xOVQxNDowMDowMC4wMDBaIiwibGVhZ3VlIjoiU2VyaWUgQSIsImhvbWUiOnsibmFtZSI6IlNhc3N1b2xvIiwiYWJiciI6IlNBUyIsImxvZ28iOiJodHRwczovL2EuZXNwbmNkbi5jb20vaS90ZWFtbG9nb3Mvc29jY2VyLzUwMC8zOTk3LnBuZyJ9LCJhd2F5Ijp7Im5hbWUiOiJQYXJtYSIsImFiYnIiOiJQQVIiLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL3NvY2Nlci81MDAvMTE1LnBuZyJ9fQ&h=5g1lVuALoIpcxHDfo3pNRb",
-      "iframe": "https://web.wdtv.app/embed/v/iDzx5kNJHxNW",
-      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/iDzx5kNJHxNW\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
-    },
-    {
-      "id": "xN8wHpadsS3o",
-      "title": "Bayer 04 Leverkusen vs Eintracht Frankfurt",
-      "category": "Bundesliga",
-      "starts_at": "2026-12-19T14:30:00.000Z",
-      "ends_at": "2026-12-19T16:45:00.000Z",
-      "poster": "https://web.wdtv.app/api/stream/poster/XWWPodfBK03Bl1afmNNwr6.png?d=eyJ0aXRsZSI6IkJheWVyIDA0IExldmVya3VzZW4gdnMgRWludHJhY2h0IEZyYW5rZnVydCIsInN0YXJ0cyI6IjIwMjYtMTItMTlUMTQ6MzA6MDAuMDAwWiIsImxlYWd1ZSI6IkJ1bmRlc2xpZ2EiLCJob21lIjp7Im5hbWUiOiJMZXZlcmt1c2VuIiwiYWJiciI6IkIwNCIsImxvZ28iOiJodHRwczovL2EuZXNwbmNkbi5jb20vaS90ZWFtbG9nb3Mvc29jY2VyLzUwMC8xMzEucG5nIn0sImF3YXkiOnsibmFtZSI6IkZyYW5rZnVydCIsImFiYnIiOiJTR0UiLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL3NvY2Nlci81MDAvMTI1LnBuZyJ9fQ&h=zghXxnvdInonO_pZVYC-3p",
-      "iframe": "https://web.wdtv.app/embed/v/xN8wHpadsS3o",
-      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/xN8wHpadsS3o\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
-    },
-    {
-      "id": "9MsJLvdvVJBk",
-      "title": "FC Augsburg vs SC Paderborn 07",
-      "category": "Bundesliga",
-      "starts_at": "2026-12-19T14:30:00.000Z",
-      "ends_at": "2026-12-19T16:45:00.000Z",
-      "poster": "https://web.wdtv.app/api/stream/poster/C95XV9CyVO2yTGASBvDKep.png?d=eyJ0aXRsZSI6IkZDIEF1Z3NidXJnIHZzIFNDIFBhZGVyYm9ybiAwNyIsInN0YXJ0cyI6IjIwMjYtMTItMTlUMTQ6MzA6MDAuMDAwWiIsImxlYWd1ZSI6IkJ1bmRlc2xpZ2EiLCJob21lIjp7Im5hbWUiOiJBdWdzYnVyZyIsImFiYnIiOiJGQ0EiLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL3NvY2Nlci81MDAvMzg0MS5wbmcifSwiYXdheSI6eyJuYW1lIjoiUGFkZXJib3JuIiwiYWJiciI6IlNDUCIsImxvZ28iOiJodHRwczovL2EuZXNwbmNkbi5jb20vaS90ZWFtbG9nb3Mvc29jY2VyLzUwMC8zMzA3LnBuZyJ9fQ&h=AbStd_u9SVbfkdFb4aRGhb",
-      "iframe": "https://web.wdtv.app/embed/v/9MsJLvdvVJBk",
-      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/9MsJLvdvVJBk\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
-    },
-    {
-      "id": "84XLgWNGaCJr",
-      "title": "SV 07 Elversberg vs Hamburger SV",
-      "category": "Bundesliga",
-      "starts_at": "2026-12-19T14:30:00.000Z",
-      "ends_at": "2026-12-19T16:45:00.000Z",
-      "poster": "https://web.wdtv.app/api/stream/poster/OM_MxiZBg4IYQwrwgp0riQ.png?d=eyJ0aXRsZSI6IlNWIDA3IEVsdmVyc2JlcmcgdnMgSGFtYnVyZ2VyIFNWIiwic3RhcnRzIjoiMjAyNi0xMi0xOVQxNDozMDowMC4wMDBaIiwibGVhZ3VlIjoiQnVuZGVzbGlnYSIsImhvbWUiOnsibmFtZSI6IkVsdmVyc2JlcmciLCJhYmJyIjoiRUxWIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9zb2NjZXIvNTAwLzEwMzg4LnBuZyJ9LCJhd2F5Ijp7Im5hbWUiOiJIYW1idXJnIiwiYWJiciI6IkhTViIsImxvZ28iOiJodHRwczovL2EuZXNwbmNkbi5jb20vaS90ZWFtbG9nb3Mvc29jY2VyLzUwMC8xMjcucG5nIn19&h=O0V4jSzsXkns2aKuo-0aZG",
-      "iframe": "https://web.wdtv.app/embed/v/84XLgWNGaCJr",
-      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/84XLgWNGaCJr\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
-    },
     {
       "id": "sioBLupRJuEC",
       "title": "FC Chambly Oise vs Epinal",
@@ -273,6 +183,16 @@
       "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/jcKbPJem6XqY\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
     },
     {
+      "id": "auzLFzAaMPCn",
+      "title": "Fortuna Sittard vs Sparta Rotterdam",
+      "category": "Netherlands Eredivisie",
+      "starts_at": "2026-12-19T17:45:00.000Z",
+      "ends_at": "2026-12-19T20:00:00.000Z",
+      "poster": "https://web.wdtv.app/api/stream/poster/3gbbQFOYMynVQhiVTzYaY_.png?d=eyJ0aXRsZSI6IkZvcnR1bmEgU2l0dGFyZCB2cyBTcGFydGEgUm90dGVyZGFtIiwic3RhcnRzIjoiMjAyNi0xMi0xOVQxNzo0NTowMC4wMDBaIiwibGVhZ3VlIjoiRXJlZGl2aXNpZSIsImhvbWUiOnsibmFtZSI6IkZvcnR1bmEiLCJhYmJyIjoiRk9SIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9zb2NjZXIvNTAwLzE0My5wbmcifSwiYXdheSI6eyJuYW1lIjoiU3BhcnRhIiwiYWJiciI6IlNQQSIsImxvZ28iOiJodHRwczovL2EuZXNwbmNkbi5jb20vaS90ZWFtbG9nb3Mvc29jY2VyLzUwMC8xNTEucG5nIn19&h=F57g0YXTAIP-wZjPwxMS6Y",
+      "iframe": "https://web.wdtv.app/embed/v/auzLFzAaMPCn",
+      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/auzLFzAaMPCn\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
+    },
+    {
       "id": "bzbQXbRr7LGw",
       "title": "Florida Panthers vs Calgary Flames",
       "category": "National Hockey League",
@@ -321,9 +241,149 @@
       "poster": "https://web.wdtv.app/api/stream/poster/WR0EnC7W80zoLjWS4q-q7d.png?d=eyJ0aXRsZSI6IlNhaW50LVBpZXJyZSBNaWxpemFjIHZzIFBhcmlzIFNhaW50IEdlcm1haW4iLCJzdGFydHMiOiIyMDI2LTEyLTE5VDIwOjAwOjAwLjAwMFoiLCJsZWFndWUiOiJDb3VwZSBkZSBGcmFuY2UiLCJob21lIjp7Im5hbWUiOiJTUCBNaWxpemFjIiwiYWJiciI6Ik1JTCIsImxvZ28iOm51bGx9LCJhd2F5Ijp7Im5hbWUiOiJQU0ciLCJhYmJyIjoiUFNHIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9zb2NjZXIvNTAwLzE2MC5wbmcifX0&h=IBEFQu9Su-GhzZ3w4H-Tq8",
       "iframe": "https://web.wdtv.app/embed/v/DfDzjn5bVPBJ",
       "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/DfDzjn5bVPBJ\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
+    },
+    {
+      "id": "uwgkmuJY6jV9",
+      "title": "Utrecht vs Heerenveen",
+      "category": "Netherlands Eredivisie",
+      "starts_at": "2026-12-19T20:00:00.000Z",
+      "ends_at": "2026-12-19T22:15:00.000Z",
+      "poster": "https://web.wdtv.app/api/stream/poster/CXTs4N5esGdDr6Oib1WVqD.png?d=eyJ0aXRsZSI6IlV0cmVjaHQgdnMgSGVlcmVudmVlbiIsInN0YXJ0cyI6IjIwMjYtMTItMTlUMjA6MDA6MDAuMDAwWiIsImxlYWd1ZSI6IkVyZWRpdmlzaWUiLCJob21lIjp7Im5hbWUiOiJGQyBVdHJlY2h0IiwiYWJiciI6IlVUUiIsImxvZ28iOiJodHRwczovL2EuZXNwbmNkbi5jb20vaS90ZWFtbG9nb3Mvc29jY2VyLzUwMC8xNTMucG5nIn0sImF3YXkiOnsibmFtZSI6IkhlZXJlbnZlZW4iLCJhYmJyIjoiSEVFIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9zb2NjZXIvNTAwLzE0Ni5wbmcifX0&h=5hivDMzFt_TBxZhjtjBmf4",
+      "iframe": "https://web.wdtv.app/embed/v/uwgkmuJY6jV9",
+      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/uwgkmuJY6jV9\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
+    },
+    {
+      "id": "SVLzGC9SwJhT",
+      "title": "Arouca vs Casa Pia",
+      "category": "Portugal Primeira Liga",
+      "starts_at": "2026-12-19T20:30:00.000Z",
+      "ends_at": "2026-12-19T22:45:00.000Z",
+      "poster": "https://web.wdtv.app/api/stream/poster/BL9gAmO_-J3nIA256VQIft.png?d=eyJ0aXRsZSI6IkFyb3VjYSB2cyBDYXNhIFBpYSIsInN0YXJ0cyI6IjIwMjYtMTItMTlUMjA6MzA6MDAuMDAwWiIsImxlYWd1ZSI6IlByaW1laXJhIExpZ2EiLCJob21lIjp7Im5hbWUiOiJBcm91Y2EiLCJhYmJyIjoiRkNBIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9zb2NjZXIvNTAwLzE1Nzg0LnBuZyJ9LCJhd2F5Ijp7Im5hbWUiOiJDYXNhIFBpYSIsImFiYnIiOiJDUEFDIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9zb2NjZXIvNTAwLzIxNTgxLnBuZyJ9fQ&h=sFoJ7KIkueApm9rotJoHmC",
+      "iframe": "https://web.wdtv.app/embed/v/SVLzGC9SwJhT",
+      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/SVLzGC9SwJhT\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
+    },
+    {
+      "id": "AGdeT2asyXjN",
+      "title": "Philadelphia Eagles vs Seattle Seahawks",
+      "category": "NFL",
+      "starts_at": "2026-12-19T22:00:00.000Z",
+      "ends_at": "2026-12-20T01:30:00.000Z",
+      "poster": "https://web.wdtv.app/api/stream/poster/AzOzIyW13Dbr1KWZY-TREM.png?d=eyJ0aXRsZSI6IlBoaWxhZGVscGhpYSBFYWdsZXMgdnMgU2VhdHRsZSBTZWFoYXdrcyIsInN0YXJ0cyI6IjIwMjYtMTItMTlUMjI6MDA6MDAuMDAwWiIsImxlYWd1ZSI6Ik5GTCIsImhvbWUiOnsibmFtZSI6IlBoaWxhZGVscGhpYSBFYWdsZXMiLCJhYmJyIjoiUEhJIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9uZmwvNTAwL3BoaS5wbmcifSwiYXdheSI6eyJuYW1lIjoiU2VhdHRsZSBTZWFoYXdrcyIsImFiYnIiOiJTRUEiLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL25mbC81MDAvc2VhLnBuZyJ9fQ&h=T0eneYTlbI1A-5Gh2ZHhwd",
+      "iframe": "https://web.wdtv.app/embed/v/AGdeT2asyXjN",
+      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/AGdeT2asyXjN\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
+    },
+    {
+      "id": "jFXnUqiRtabE",
+      "title": "Portland Trail Blazers vs Charlotte Hornets",
+      "category": "NBA",
+      "starts_at": "2026-12-19T23:00:00.000Z",
+      "ends_at": "2026-12-20T01:45:00.000Z",
+      "poster": "https://web.wdtv.app/api/stream/poster/_jj4yBOIgDXYN1obZXGcKm.png?d=eyJ0aXRsZSI6IlBvcnRsYW5kIFRyYWlsIEJsYXplcnMgdnMgQ2hhcmxvdHRlIEhvcm5ldHMiLCJzdGFydHMiOiIyMDI2LTEyLTE5VDIzOjAwOjAwLjAwMFoiLCJsZWFndWUiOiJOQkEiLCJob21lIjp7Im5hbWUiOiJDaGFybG90dGUgSG9ybmV0cyIsImFiYnIiOiJDSEEiLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL25iYS81MDAvY2hhLnBuZyJ9LCJhd2F5Ijp7Im5hbWUiOiJQb3J0bGFuZCBUcmFpbCBCbGF6ZXJzIiwiYWJiciI6IlBPUiIsImxvZ28iOiJodHRwczovL2EuZXNwbmNkbi5jb20vaS90ZWFtbG9nb3MvbmJhLzUwMC9wb3IucG5nIn19&h=0YMN_lb0AVLJ15uhvXZ37w",
+      "iframe": "https://web.wdtv.app/embed/v/jFXnUqiRtabE",
+      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/jFXnUqiRtabE\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
+    },
+    {
+      "id": "Q7kQGJdxXFSU",
+      "title": "Orlando Magic vs Atlanta Hawks",
+      "category": "NBA",
+      "starts_at": "2026-12-20T00:00:00.000Z",
+      "ends_at": "2026-12-20T02:45:00.000Z",
+      "poster": "https://web.wdtv.app/api/stream/poster/CB6qhXT9yx3whHF1sDw3ge.png?d=eyJ0aXRsZSI6Ik9ybGFuZG8gTWFnaWMgdnMgQXRsYW50YSBIYXdrcyIsInN0YXJ0cyI6IjIwMjYtMTItMjBUMDA6MDA6MDAuMDAwWiIsImxlYWd1ZSI6Ik5CQSIsImhvbWUiOnsibmFtZSI6IkF0bGFudGEgSGF3a3MiLCJhYmJyIjoiQVRMIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9uYmEvNTAwL2F0bC5wbmcifSwiYXdheSI6eyJuYW1lIjoiT3JsYW5kbyBNYWdpYyIsImFiYnIiOiJPUkwiLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL25iYS81MDAvb3JsLnBuZyJ9fQ&h=xCQ2138gU7tFCpW7y4BsXO",
+      "iframe": "https://web.wdtv.app/embed/v/Q7kQGJdxXFSU",
+      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/Q7kQGJdxXFSU\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
+    },
+    {
+      "id": "tiUMiyZRTZy5",
+      "title": "Tampa Bay Lightning vs Toronto Maple Leafs",
+      "category": "NHL",
+      "starts_at": "2026-12-20T00:00:00.000Z",
+      "ends_at": "2026-12-20T02:45:00.000Z",
+      "poster": "https://web.wdtv.app/api/stream/poster/mg9FerLeq3BQJWbZeuj65N.png?d=eyJ0aXRsZSI6IlRhbXBhIEJheSBMaWdodG5pbmcgdnMgVG9yb250byBNYXBsZSBMZWFmcyIsInN0YXJ0cyI6IjIwMjYtMTItMjBUMDA6MDA6MDAuMDAwWiIsImxlYWd1ZSI6Ik5ITCIsImhvbWUiOnsibmFtZSI6IlRvcm9udG8gTWFwbGUgTGVhZnMiLCJhYmJyIjoiVE9SIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9uaGwvNTAwL3Rvci5wbmcifSwiYXdheSI6eyJuYW1lIjoiVGFtcGEgQmF5IExpZ2h0bmluZyIsImFiYnIiOiJUQiIsImxvZ28iOiJodHRwczovL2EuZXNwbmNkbi5jb20vaS90ZWFtbG9nb3MvbmhsLzUwMC90Yi5wbmcifX0&h=rglSNxndlYNc4jp0PKhb9N",
+      "iframe": "https://web.wdtv.app/embed/v/tiUMiyZRTZy5",
+      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/tiUMiyZRTZy5\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
+    },
+    {
+      "id": "VPQxRFNQaRQJ",
+      "title": "St. Louis Blues vs Washington Capitals",
+      "category": "NHL",
+      "starts_at": "2026-12-20T00:00:00.000Z",
+      "ends_at": "2026-12-20T02:45:00.000Z",
+      "poster": "https://web.wdtv.app/api/stream/poster/ABynYauGUfKYOimCGId3ig.png?d=eyJ0aXRsZSI6IlN0LiBMb3VpcyBCbHVlcyB2cyBXYXNoaW5ndG9uIENhcGl0YWxzIiwic3RhcnRzIjoiMjAyNi0xMi0yMFQwMDowMDowMC4wMDBaIiwibGVhZ3VlIjoiTkhMIiwiaG9tZSI6eyJuYW1lIjoiV2FzaGluZ3RvbiBDYXBpdGFscyIsImFiYnIiOiJXU0giLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL25obC81MDAvd3NoLnBuZyJ9LCJhd2F5Ijp7Im5hbWUiOiJTdC4gTG91aXMgQmx1ZXMiLCJhYmJyIjoiU1RMIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9uaGwvNTAwL3N0bC5wbmcifX0&h=BDE0ktvOb_LKF8PWIeypsz",
+      "iframe": "https://web.wdtv.app/embed/v/VPQxRFNQaRQJ",
+      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/VPQxRFNQaRQJ\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
+    },
+    {
+      "id": "GdrrLAvPAVJd",
+      "title": "Los Angeles Kings vs Columbus Blue Jackets",
+      "category": "NHL",
+      "starts_at": "2026-12-20T00:00:00.000Z",
+      "ends_at": "2026-12-20T02:45:00.000Z",
+      "poster": "https://web.wdtv.app/api/stream/poster/3ZWV-z6DyD-f4WkKqma8Jm.png?d=eyJ0aXRsZSI6IkxvcyBBbmdlbGVzIEtpbmdzIHZzIENvbHVtYnVzIEJsdWUgSmFja2V0cyIsInN0YXJ0cyI6IjIwMjYtMTItMjBUMDA6MDA6MDAuMDAwWiIsImxlYWd1ZSI6Ik5ITCIsImhvbWUiOnsibmFtZSI6IkNvbHVtYnVzIEJsdWUgSmFja2V0cyIsImFiYnIiOiJDQkoiLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL25obC81MDAvY2JqLnBuZyJ9LCJhd2F5Ijp7Im5hbWUiOiJMb3MgQW5nZWxlcyBLaW5ncyIsImFiYnIiOiJMQSIsImxvZ28iOiJodHRwczovL2EuZXNwbmNkbi5jb20vaS90ZWFtbG9nb3MvbmhsLzUwMC9sYS5wbmcifX0&h=B1zIT81an7Ye7dcnJi_r9O",
+      "iframe": "https://web.wdtv.app/embed/v/GdrrLAvPAVJd",
+      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/GdrrLAvPAVJd\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
+    },
+    {
+      "id": "iXyzxtG3YcuR",
+      "title": "Montreal Canadiens vs Minnesota Wild",
+      "category": "NHL",
+      "starts_at": "2026-12-20T00:00:00.000Z",
+      "ends_at": "2026-12-20T02:45:00.000Z",
+      "poster": "https://web.wdtv.app/api/stream/poster/sO2wQh-jBVdvAGzSK0MfTb.png?d=eyJ0aXRsZSI6Ik1vbnRyZWFsIENhbmFkaWVucyB2cyBNaW5uZXNvdGEgV2lsZCIsInN0YXJ0cyI6IjIwMjYtMTItMjBUMDA6MDA6MDAuMDAwWiIsImxlYWd1ZSI6Ik5ITCIsImhvbWUiOnsibmFtZSI6Ik1pbm5lc290YSBXaWxkIiwiYWJiciI6Ik1JTiIsImxvZ28iOiJodHRwczovL2EuZXNwbmNkbi5jb20vaS90ZWFtbG9nb3MvbmhsLzUwMC9taW4ucG5nIn0sImF3YXkiOnsibmFtZSI6Ik1vbnRyZWFsIENhbmFkaWVucyIsImFiYnIiOiJNVEwiLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL25obC81MDAvbXRsLnBuZyJ9fQ&h=odi1Nwzr6DjgAAbDwbLEH2",
+      "iframe": "https://web.wdtv.app/embed/v/iXyzxtG3YcuR",
+      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/iXyzxtG3YcuR\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
+    },
+    {
+      "id": "dHzsQBjQk2Nm",
+      "title": "Dallas Stars vs Winnipeg Jets",
+      "category": "NHL",
+      "starts_at": "2026-12-20T00:00:00.000Z",
+      "ends_at": "2026-12-20T02:45:00.000Z",
+      "poster": "https://web.wdtv.app/api/stream/poster/Mxyft_K9Z0JhELZUweAoNL.png?d=eyJ0aXRsZSI6IkRhbGxhcyBTdGFycyB2cyBXaW5uaXBlZyBKZXRzIiwic3RhcnRzIjoiMjAyNi0xMi0yMFQwMDowMDowMC4wMDBaIiwibGVhZ3VlIjoiTkhMIiwiaG9tZSI6eyJuYW1lIjoiV2lubmlwZWcgSmV0cyIsImFiYnIiOiJXUEciLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL25obC81MDAvd3BnLnBuZyJ9LCJhd2F5Ijp7Im5hbWUiOiJEYWxsYXMgU3RhcnMiLCJhYmJyIjoiREFMIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9uaGwvNTAwL2RhbC5wbmcifX0&h=M4aRhuGZgHwGwGSNQbRNeQ",
+      "iframe": "https://web.wdtv.app/embed/v/dHzsQBjQk2Nm",
+      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/dHzsQBjQk2Nm\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
+    },
+    {
+      "id": "7pHaeYLfsjbt",
+      "title": "Chicago Bulls vs Dallas Mavericks",
+      "category": "NBA",
+      "starts_at": "2026-12-20T01:00:00.000Z",
+      "ends_at": "2026-12-20T03:45:00.000Z",
+      "poster": "https://web.wdtv.app/api/stream/poster/CwM0W4r4pkHzgpBaBOdzuJ.png?d=eyJ0aXRsZSI6IkNoaWNhZ28gQnVsbHMgdnMgRGFsbGFzIE1hdmVyaWNrcyIsInN0YXJ0cyI6IjIwMjYtMTItMjBUMDE6MDA6MDAuMDAwWiIsImxlYWd1ZSI6Ik5CQSIsImhvbWUiOnsibmFtZSI6IkRhbGxhcyBNYXZlcmlja3MiLCJhYmJyIjoiREFMIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9uYmEvNTAwL2RhbC5wbmcifSwiYXdheSI6eyJuYW1lIjoiQ2hpY2FnbyBCdWxscyIsImFiYnIiOiJDSEkiLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL25iYS81MDAvY2hpLnBuZyJ9fQ&h=OQzIhDvSOWc8zl4pY7eoL0",
+      "iframe": "https://web.wdtv.app/embed/v/7pHaeYLfsjbt",
+      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/7pHaeYLfsjbt\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
+    },
+    {
+      "id": "JFfPNcHzvAcZ",
+      "title": "Buffalo Bills vs Chicago Bears",
+      "category": "NFL",
+      "starts_at": "2026-12-20T01:20:00.000Z",
+      "ends_at": "2026-12-20T04:50:00.000Z",
+      "poster": "https://web.wdtv.app/api/stream/poster/t79BUD4InnMp7ax2Mev2Gb.png?d=eyJ0aXRsZSI6IkJ1ZmZhbG8gQmlsbHMgdnMgQ2hpY2FnbyBCZWFycyIsInN0YXJ0cyI6IjIwMjYtMTItMjBUMDE6MjA6MDAuMDAwWiIsImxlYWd1ZSI6Ik5GTCIsImhvbWUiOnsibmFtZSI6IkJ1ZmZhbG8gQmlsbHMiLCJhYmJyIjoiQlVGIiwibG9nbyI6Imh0dHBzOi8vYS5lc3BuY2RuLmNvbS9pL3RlYW1sb2dvcy9uZmwvNTAwL2J1Zi5wbmcifSwiYXdheSI6eyJuYW1lIjoiQ2hpY2FnbyBCZWFycyIsImFiYnIiOiJDSEkiLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL25mbC81MDAvY2hpLnBuZyJ9fQ&h=twEZX-JcfDvWF9v7iZQJfQ",
+      "iframe": "https://web.wdtv.app/embed/v/JFfPNcHzvAcZ",
+      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/JFfPNcHzvAcZ\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
+    },
+    {
+      "id": "jtWZz4pt5skE",
+      "title": "Los Angeles Lakers vs Denver Nuggets",
+      "category": "NBA",
+      "starts_at": "2026-12-20T02:00:00.000Z",
+      "ends_at": "2026-12-20T04:45:00.000Z",
+      "poster": "https://web.wdtv.app/api/stream/poster/BdGTCZRJzeMb8_T9SjtoX_.png?d=eyJ0aXRsZSI6IkxvcyBBbmdlbGVzIExha2VycyB2cyBEZW52ZXIgTnVnZ2V0cyIsInN0YXJ0cyI6IjIwMjYtMTItMjBUMDI6MDA6MDAuMDAwWiIsImxlYWd1ZSI6Ik5CQSIsImhvbWUiOnsibmFtZSI6IkRlbnZlciBOdWdnZXRzIiwiYWJiciI6IkRFTiIsImxvZ28iOiJodHRwczovL2EuZXNwbmNkbi5jb20vaS90ZWFtbG9nb3MvbmJhLzUwMC9kZW4ucG5nIn0sImF3YXkiOnsibmFtZSI6IkxvcyBBbmdlbGVzIExha2VycyIsImFiYnIiOiJMQUwiLCJsb2dvIjoiaHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL25iYS81MDAvbGFsLnBuZyJ9fQ&h=b5-y9T4TWmppzXhUG_Mp9P",
+      "iframe": "https://web.wdtv.app/embed/v/jtWZz4pt5skE",
+      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/jtWZz4pt5skE\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
+    },
+    {
+      "id": "jXCW6CeXVWoJ",
+      "title": "San Jose Sharks vs Vancouver Canucks",
+      "category": "NHL",
+      "starts_at": "2026-12-20T03:00:00.000Z",
+      "ends_at": "2026-12-20T05:45:00.000Z",
+      "poster": "https://web.wdtv.app/api/stream/poster/vQlZWXBk9LugpP2LXLL6Y7.png?d=eyJ0aXRsZSI6IlNhbiBKb3NlIFNoYXJrcyB2cyBWYW5jb3V2ZXIgQ2FudWNrcyIsInN0YXJ0cyI6IjIwMjYtMTItMjBUMDM6MDA6MDAuMDAwWiIsImxlYWd1ZSI6Ik5ITCIsImhvbWUiOnsibmFtZSI6IlZhbmNvdXZlciBDYW51Y2tzIiwiYWJiciI6IlZBTiIsImxvZ28iOiJodHRwczovL2EuZXNwbmNkbi5jb20vaS90ZWFtbG9nb3MvbmhsLzUwMC92YW4ucG5nIn0sImF3YXkiOnsibmFtZSI6IlNhbiBKb3NlIFNoYXJrcyIsImFiYnIiOiJTSiIsImxvZ28iOiJodHRwczovL2EuZXNwbmNkbi5jb20vaS90ZWFtbG9nb3MvbmhsLzUwMC9zai5wbmcifX0&h=hTsBnBICHEIL5yhb_H115N",
+      "iframe": "https://web.wdtv.app/embed/v/jXCW6CeXVWoJ",
+      "embed_html": "<iframe src=\"https://web.wdtv.app/embed/v/jXCW6CeXVWoJ\" width=\"100%\" style=\"aspect-ratio:16/9;border:0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen></iframe>"
     }
   ],
   "owner": "Murid Nakal",
   "telegram_channel": "#",
-  "last_update_time": "06:45:17 PM 19-12-2026"
+  "last_update_time": "11:48:41 PM 19-12-2026"
 }
