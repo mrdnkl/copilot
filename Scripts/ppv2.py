@@ -205,7 +205,7 @@ async def main():
     valid = []
 
     async with async_playwright() as p:
-        browser = await p.firefox.launch(headless=True)
+        browser = await p.chromium.launch(headless=True)
 
         for idx, s in enumerate(streams, 1):
             page = await browser.new_page()
