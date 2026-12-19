@@ -28,7 +28,8 @@ https://example.test/news
                 "#EXTVLCOPT:http-user-agent=Test",
             ),
         )
-        rendered = checker._render_playlist(entries[:1])
+        rendered = checker._render_playlist(entries[:1], "2026-12-19 07:30:00")
+        self.assertIn("# Time Checked: 2026-12-19 07:30:00 (ID Time)", rendered)
         self.assertIn("#KODIPROP:inputstream.adaptive.manifest_type=hls", rendered)
         self.assertIn("#EXTVLCOPT:http-user-agent=Test", rendered)
         self.assertIn("https://example.test/sports.m3u8", rendered)
@@ -130,6 +131,20 @@ class AvailabilityTests(unittest.TestCase):
             "https://example.test/live/acci%C3%B3n",
         )
 
+    def test_blacklisted_domain_matches_domain_and_subdomains_only(self):
+        with patch.object(checker, "BLACKLISTED_DOMAINS", ("blocked.example",)):
+            self.assertTrue(
+                checker._is_blacklisted_domain(
+                    "https://live.blocked.example/channel"
+                )
+            )
+            self.assertTrue(
+                checker._is_blacklisted_domain("https://blocked.example/channel")
+            )
+            self.assertFalse(
+                checker._is_blacklisted_domain("https://notblocked.example/channel")
+            )
+
 
 class OutputTests(unittest.TestCase):
     def test_writes_enabled_category_playlists_and_combined_playlist(self):
@@ -137,6 +152,12 @@ class OutputTests(unittest.TestCase):
             extinf='#EXTINF:-1 group-title="Sports",Live Sports',
             directives=("#KODIPROP:example=value",),
             url="https://example.test/sports",
+            category="sports",
+        )
+        insecure_sports = checker.PlaylistEntry(
+            extinf='#EXTINF:-1 group-title="Sports",Live Sports SD',
+            directives=(),
+            url="http://example.test/sports-sd",
             category="sports",
         )
         news = checker.PlaylistEntry(
@@ -157,22 +178,35 @@ class OutputTests(unittest.TestCase):
                     {"sports": True, "news": True, "entertainment": False, "general": False},
                     clear=True,
                 ),
+                patch.object(checker, "GENERATE_COMBINED_PLAYLIST", True),
             ):
-                checker._write_outputs([sports, news])
+                checker._write_outputs([sports, insecure_sports, news])
 
             with open(os.path.join(output_dir, "live_sports.m3u"), encoding="utf-8") as output:
                 sports_playlist = output.read()
+            with open(os.path.join(output_dir, "live_https_sports.m3u"), encoding="utf-8") as output:
+                https_sports_playlist = output.read()
             with open(os.path.join(output_dir, "live_news.m3u"), encoding="utf-8") as output:
                 news_playlist = output.read()
+            with open(os.path.join(output_dir, "live_https_news.m3u"), encoding="utf-8") as output:
+                https_news_playlist = output.read()
             with open(os.path.join(output_dir, "live_combined.m3u"), encoding="utf-8") as output:
                 combined_playlist = output.read()
 
         self.assertIn("https://example.test/sports", sports_playlist)
-        self.assertNotIn("https://example.test/news", sports_playlist)
+        self.assertIn("http://example.test/sports-sd", sports_playlist)
+        self.assertIn("https://example.test/sports", https_sports_playlist)
+        self.assertNotIn("http://", https_sports_playlist)
         self.assertIn("https://example.test/news", news_playlist)
+        self.assertIn("https://example.test/news", https_news_playlist)
         self.assertIn("https://example.test/sports", combined_playlist)
         self.assertIn("https://example.test/news", combined_playlist)
+        self.assertIn("http://example.test/sports-sd", combined_playlist)
         self.assertIn("#KODIPROP:example=value", combined_playlist)
+        self.assertRegex(
+            combined_playlist,
+            r"# Time Checked: \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} \(ID Time\)",
+        )
         self.assertFalse(os.path.exists(obsolete_path))
 
     def test_check_deduplicates_stream_checks_and_writes_empty_playlists(self):
@@ -194,6 +228,7 @@ class OutputTests(unittest.TestCase):
                     {"sports": True, "news": False},
                     clear=True,
                 ),
+                patch.object(checker, "GENERATE_COMBINED_PLAYLIST", True),
             ):
                 self.assertEqual(checker.check_playlists(), 2)
 
@@ -219,6 +254,54 @@ class OutputTests(unittest.TestCase):
 
             with open(output_path, encoding="utf-8") as output:
                 self.assertEqual(output.read(), "preserve")
+
+    def test_disabled_combined_playlist_is_not_written(self):
+        entry = checker.PlaylistEntry(
+            extinf="#EXTINF:-1,Channel",
+            directives=(),
+            url="https://example.test/live",
+            category="sports",
+        )
+        with tempfile.TemporaryDirectory() as output_dir:
+            combined_path = os.path.join(output_dir, checker.COMBINED_OUTPUT_FILE)
+            with open(combined_path, "w", encoding="utf-8") as output:
+                output.write("stale")
+
+            with (
+                patch.object(checker, "OUTPUT_DIRECTORY", output_dir),
+                patch.object(checker, "GENERATE_COMBINED_PLAYLIST", False),
+                patch.dict(checker.CATEGORY_ENABLED, {"sports": True}, clear=True),
+            ):
+                checker._write_outputs([entry])
+
+            self.assertFalse(os.path.exists(combined_path))
+
+    def test_blacklisted_stream_is_included_without_availability_check(self):
+        entry = checker.PlaylistEntry(
+            extinf="#EXTINF:-1,Channel",
+            directives=(),
+            url="https://blocked.example/live",
+            category="sports",
+        )
+        with tempfile.TemporaryDirectory() as output_dir:
+            with (
+                patch.object(checker, "OUTPUT_DIRECTORY", output_dir),
+                patch.object(checker, "PLAYLIST_SOURCES", ["source"]),
+                patch.object(checker, "_fetch_source", return_value=[entry]),
+                patch.object(checker, "_stream_is_available") as probe,
+                patch.dict(checker.CATEGORY_ENABLED, {"sports": True}, clear=True),
+                patch.object(checker, "BLACKLISTED_DOMAINS", ("blocked.example",)),
+            ):
+                self.assertEqual(checker.check_playlists(), 1)
+
+            probe.assert_not_called()
+            with open(
+                os.path.join(output_dir, "live_sports.m3u"),
+                encoding="utf-8",
+            ) as output:
+                playlist = output.read()
+                self.assertIn("Streams Count: 1", playlist)
+                self.assertIn(entry.url, playlist)
 
 
 if __name__ == "__main__":
