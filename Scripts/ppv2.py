@@ -24,7 +24,7 @@ def print_banner():
 
 # --- CONFIG ---
 API_URL = "https://api.ppv.st/api/streams"
-PLAYLIST_FILE = "ppv2_events.m3u"
+OUTPUT = "ppv2_events.m3u"
 
 STREAM_HEADERS = [
     '#EXTVLCOPT:http-referrer=https://ppv.st/',
@@ -235,7 +235,7 @@ async def main():
         await browser.close()
 
     # SAVE M3U OUTPUT
-    with open(PLAYLIST_FILE, "w", encoding="utf-8") as f:
+    with open(OUTPUT, "w", encoding="utf-8") as f:
         f.write("#EXTM3U\n")
         for v in valid:
             group = GROUP_RENAME_MAP.get(v["category"], v["category"])
@@ -250,7 +250,7 @@ async def main():
             f.write(v["url"] + "\n")
 
     print(f"\n{Col.CYAN}==========================================={Col.RESET}")
-    print(f"✅ DONE! Saved playlist: {PLAYLIST_FILE}")
+    print(f"✅ DONE! Saved playlist: {OUTPUT}")
     print(f"📌 Total Working Streams: {len(valid)}")
     print(f"⏱ Time: {time.time() - start:.1f}s")
     print(f"{Col.CYAN}==========================================={Col.RESET}")
