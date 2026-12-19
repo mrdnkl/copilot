@@ -78,7 +78,7 @@ def update_sports():
         if isinstance(j_data, dict):
             j_data["owner"] = OWNER_NAME
             j_data["telegram_channel"] = TELEGRAM_LINK
-            j_data["last_update_time"] = json_time (ID Time) 
+            j_data["last_update_time"] = json_time
         elif isinstance(j_data, list) and not j_data:
             raise ValueError("Source JSON list is empty.")
 
