@@ -23,10 +23,8 @@ jobs:
 
       - name: Install Dependencies
         run: |
-        pip install requests
-        pip install aiohttp playwright
-        playwright install firefox
-        playwright install-deps
+          python -m pip install requests aiohttp playwright
+          python -m playwright install --with-deps chromium
 
       - name: Run Data Script
         run: python Scripts/ppv2.py
