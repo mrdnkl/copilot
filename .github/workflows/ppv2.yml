@@ -24,7 +24,7 @@ jobs:
       - name: Install Dependencies
         run: |
         pip install requests
-        pip install aio http playwright
+        pip install aiohttp playwright
         playwright install firefox
         playwright install-deps
 
