@@ -41,7 +41,7 @@ jobs:
           mode: wireguard
 
       - name: Run update script
-        run: python script_ppv.py
+        run: python Scripts/script_ppv.py
 
       - name: Verificar y Subir cambios
         uses: ./.github/actions/commit-and-push
