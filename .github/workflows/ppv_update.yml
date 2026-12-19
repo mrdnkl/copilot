@@ -1,4 +1,4 @@
-name: Actualizar Lista ppv
+name: Ppv Data Automation
 
 on:
   schedule:
