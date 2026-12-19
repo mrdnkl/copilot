@@ -1,0 +1,50 @@
+name: Wdtv Data Automation
+
+on:
+  schedule:
+    - cron: '47 * * * *'  # Se ejecuta cada hora (minuto 47, libre de colisiones)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+
+      - name: Instalar dependencias
+        run: |
+          for f in /etc/apt/sources.list.d/*; do
+            if grep -q "packages.microsoft.com" "$f" 2>/dev/null; then
+              sudo rm -f "$f"
+            fi
+          done
+          python -m pip install --upgrade pip
+          pip install requests playwright
+          playwright install chromium --with-deps
+
+      - name: Setup Cloudflare WARP
+        uses: fscarmen/warp-on-actions@v1.4
+        with:
+          stack: ipv4
+          mode: wireguard
+
+      - name: Run update script
+        run: python Scripts/script_wdtv.py
+
+      - name: Verificar y Subir cambios
+        uses: ./.github/actions/commit-and-push
+        with:
+          files: lista_wdtv.m3u
+          commit_message: "Update wdtv: ${{ github.run_id }}-${{ github.run_attempt }}"
