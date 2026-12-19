@@ -109,10 +109,10 @@ def normalizar_grupo(cat):
 
 
 def obtener_streams_api():
-    """Consulta los endpoints de la API de PPV hasta obtener una respuesta JSON válida."""
+    """Consulta los endpoints de la API de WDTV hasta obtener una respuesta JSON válida."""
     for url in API_ENDPOINTS:
         try:
-            print(f"Consultando API PPV: {url} ...")
+            print(f"Consultando API WDTV: {url} ...")
             r = requests.get(url, headers=API_HEADERS, timeout=12)
             if r.status_code == 200:
                 data = r.json()
@@ -162,9 +162,9 @@ def recolectar_candidatos(categorias, logos_dict):
 
                 candidatos.append({
                     "id": sid,
-                    "name": display_name,
-                    "group": "Canales 24/7" if always_live else cat_name,
-                    "logo": buscar_logo(name, poster, logos_dict),
+                    "title": display_name,
+                    "category": "Canales 24/7" if always_live else cat_name,
+                    "poster": buscar_logo(name, poster, logos_dict),
                     "iframe": iframe,
                 })
     return candidatos
@@ -300,11 +300,11 @@ def resolver_m3u8_playwright(candidatos, max_wait_ms=20000):
 
 
 def generar_lista_m3u(canales, archivo_salida=OUTPUT_M3U):
-    """Genera el archivo lista_ppv.m3u con directivas #EXTVLCOPT de Referer/Origin."""
+    """Genera el archivo lista_wdtv.m3u con directivas #EXTVLCOPT de Referer/Origin."""
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     lines = [
         "#EXTM3U",
-        f"# PPV.st Channels & Live Events - {timestamp}",
+        f"# WDTV.APP Channels & Live Events - {timestamp}",
         f"# Canales activos: {len(canales)}",
         "",
     ]
@@ -336,13 +336,13 @@ def generar_lista_m3u(canales, archivo_salida=OUTPUT_M3U):
 
 def main():
     print("=" * 60)
-    print("Script de Actualización de Canales PPV.st")
+    print("Script de Actualización de Canales WDTV.APP")
     print("=" * 60)
 
     logos_dict = cargar_diccionario_logos()
     categorias = obtener_streams_api()
     if not categorias:
-        print("✗ No se pudo obtener el listado de streams desde la API de PPV.")
+        print("✗ No se pudo obtener el listado de streams desde la API de WDTV.")
         if os.path.exists(OUTPUT_M3U):
             print(f"  (Se mantiene '{OUTPUT_M3U}' anterior sin cambios).")
             return True
