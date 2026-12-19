@@ -19,10 +19,6 @@ API_ENDPOINTS = [
     "https://api.wdtv.app/api/free/events",
 ]
 
-OUTPUT_M3U = "lista_wdtv.m3u"
-LOGOS_XML_PATH = "LOGOS-CANALES-TV.xml"
-DEFAULT_REFERER = "https://wdtv.app/"
-
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -32,337 +28,59 @@ API_HEADERS = {
     "User-Agent": USER_AGENT,
     "Accept": "application/json, text/plain, */*",
     "Origin": "https://wdtv.app",
-    "Referer": DEFAULT_REFERER,
-}
-
-# Dominios de publicidad/tracking a bloquear durante la carga del embed
-AD_DOMAINS = (
-   # "adexchangeclear.com",
-   # "wpnxiswpuyrfn.icu",
-   # "vbcojhroxkoaf.online",
-   # "doubleclick.net",
-   # "googlesyndication.com",
-   # "google-analytics.com",
-)
-
-GRUPO_TRADUCCIONES = {
-    "american football": "Fútbol Americano",
-    "football": "Fútbol",
-    "soccer": "Fútbol",
-    "basketball": "Baloncesto",
-    "motorsport": "Motor",
-    "motorsports": "Motor",
-    "combat sports": "Combate",
-    "fighting": "Combate",
-    "mma": "Combate",
-    "boxing": "Boxeo",
-    "wrestling": "Lucha Libre",
-    "tennis": "Tenis",
-    "ice hockey": "Hockey Hielo",
-    "hockey": "Hockey Hielo",
-    "baseball": "Béisbol",
-    "rugby": "Rugby",
-    "cricket": "Cricket",
-    "golf": "Golf",
-    "darts": "Dardos",
-    "24/7 streams": "Canales 24/7",
-    "24/7": "Canales 24/7",
+    "Referer": "https://wdtv.app/",
 }
 
 
-def cargar_diccionario_logos(xml_path=LOGOS_XML_PATH):
-    """Carga los logos desde el archivo XML si existe."""
-    logos_dict = {}
-    if not os.path.exists(xml_path):
-        return logos_dict
-    try:
-        tree = ET.parse(xml_path)
-        for ch in tree.getroot().findall(".//channel"):
-            name = ch.get("name")
-            logo = ch.find("logo_url")
-            if name and logo is not None and logo.text:
-                clean_name = name.lower().strip()
-                if clean_name not in logos_dict:
-                    logos_dict[clean_name] = logo.text.strip()
-    except Exception as e:
-        print(f"Nota: No se pudo parsear {xml_path}: {e}")
-    return logos_dict
-
-
-def buscar_logo(channel_name, poster, logos_dict):
-    """Devuelve el logo desde el diccionario XML o el poster de la API como respaldo."""
-    if channel_name:
-        clean = channel_name.lower().strip()
-        if clean in logos_dict:
-            return logos_dict[clean]
-        for k, v in logos_dict.items():
-            if k in clean or clean in k:
-                return v
-    return poster or ""
-
-
-def normalizar_grupo(cat):
-    """Normaliza la categoría al español."""
-    if not cat:
-        return "Deportes"
-    return GRUPO_TRADUCCIONES.get(cat.lower().strip(), cat.strip())
-
-
-def obtener_streams_api():
-    """Consulta los endpoints de la API de WDTV hasta obtener una respuesta JSON válida."""
+def obtener_eventos():
+    """Fetch event records from the API's top-level `events` array."""
     for url in API_ENDPOINTS:
         try:
             print(f"Consultando API WDTV: {url} ...")
-            r = requests.get(url, headers=API_HEADERS, timeout=12)
-            if r.status_code == 200:
-                data = r.json()
-                if isinstance(data, dict) and data.get("streams"):
-                    print(f"  ✓ Respuesta válida desde {url}")
-                    return data["streams"]
-        except Exception as e:
-            print(f"  ✗ Error en {url}: {e}")
-    return []
+            response = requests.get(url, headers=API_HEADERS, timeout=12)
+            response.raise_for_status()
+            data = response.json()
+
+            if not isinstance(data, dict) or data.get("ok") is False:
+                print(f"  ✗ Respuesta no válida desde {url}")
+                continue
+
+            events = data.get("events")
+            if not isinstance(events, list):
+                print(f"  ✗ La respuesta de {url} no contiene una lista 'events'")
+                continue
+
+            print(f"  ✓ Respuesta válida desde {url}")
+            return [event for event in events if isinstance(event, dict)]
+        except (requests.RequestException, ValueError) as error:
+            print(f"  ✗ Error en {url}: {error}")
+
+    return None
 
 
-def recolectar_candidatos(categorias, logos_dict):
-    """
-    Extrae canales 24/7 y eventos activos o próximos (inicio <= +2h, fin > ahora)
-    con su URL de embed.
-    """
-    now = int(time.time())
-    candidatos = []
-    vistos = set()
-
-    for cat_block in categorias:
-        cat_name = normalizar_grupo(cat_block.get("category"))
-        for st in cat_block.get("streams", []):
-            always_live = bool(st.get("always_live"))
-            starts_at = st.get("starts_at") or 0
-            ends_at = st.get("ends_at") or 0
-
-            # Incluir 24/7 o eventos en curso / próximos en las próximas 2 horas
-            if not always_live:
-                if ends_at and ends_at < now:
-                    continue
-                if starts_at and starts_at > now + 7200:
-                    continue
-
-            iframe = st.get("iframe")
-            sid = st.get("id")
-            name = (st.get("name") or "").strip()
-            tag = (st.get("tag") or "").strip()
-            source_tag = (st.get("source_tag") or "").strip()
-            poster = st.get("poster") or ""
-
-            if iframe and sid and sid not in vistos:
-                vistos.add(sid)
-                display_name = name
-                if not always_live and tag and tag.lower() not in name.lower():
-                    display_name = f"{name} ({tag})"
-
-                candidatos.append({
-                    "id": sid,
-                    "title": display_name,
-                    "category": "Canales 24/7" if always_live else cat_name,
-                    "poster": buscar_logo(name, poster, logos_dict),
-                    "iframe": iframe,
-                })
-    return candidatos
-
-
-def _launch_chromium(p):
-    """Lanza Chromium completo (--headless=new via channel='chromium') con fallback."""
-    launch_args = [
-        "--disable-blink-features=AutomationControlled",
-        "--no-sandbox",
-        "--disable-dev-shm-usage",
-    ]
-    try:
-        return p.chromium.launch(channel="chromium", headless=True, args=launch_args)
-    except Exception:
-        return p.chromium.launch(headless=True, args=launch_args)
-
-
-def resolver_m3u8_playwright(candidatos, max_wait_ms=20000):
-    """
-    Abre cada embed en Playwright (Chromium headless) bloqueando anuncios/imágenes
-    para interceptar la petición .m3u8 real.
-    """
-    resueltos = []
-    if not candidatos:
-        return resueltos
-
-    with sync_playwright() as p:
-        browser = _launch_chromium(p)
-
-        # Obtener el User-Agent nativo del navegador para evitar inconsistencias
-        # entre OS/plataforma (Linux en GitHub Actions) y cabeceras Sec-CH-UA.
-        probe_ctx = browser.new_context()
-        native_ua = probe_ctx.new_page().evaluate("navigator.userAgent")
-        probe_ctx.close()
-        clean_ua = native_ua.replace("HeadlessChrome/", "Chrome/")
-
-        context = browser.new_context(
-            user_agent=clean_ua,
-            viewport={"width": 1280, "height": 720},
-            locale="en-US",
-        )
-        context.add_init_script(
-            'Object.defineProperty(navigator, "webdriver", {get: () => undefined})'
-        )
-
-        def route_handler(route):
-            req = route.request
-            url_low = req.url.lower()
-            if any(ad in url_low for ad in AD_DOMAINS):
-                return route.abort()
-            if req.resource_type in ("image", "font"):
-                return route.abort()
-            return route.continue_()
-
-        context.route("**/*", route_handler)
-
-        for idx, item in enumerate(candidatos, 1):
-            iframe_url = item["iframe"]
-            parsed = urlparse(iframe_url)
-            embed_origin = f"{parsed.scheme}://{parsed.netloc}"
-            m3u8_found = []
-            diag_errors = []
-            goto_status = None
-            page = context.new_page()
-
-            def on_request(req):
-                url_low = req.url.lower()
-                if ".m3u8" in url_low and "mono.ts.m3u8" not in url_low and not m3u8_found:
-                    m3u8_found.append(req.url)
-
-            def on_response(resp):
-                if resp.status >= 400 and (parsed.netloc in resp.url or "/fetch" in resp.url):
-                    diag_errors.append(f"{resp.status} {resp.url}")
-
-            def on_pageerror(err):
-                diag_errors.append(f"JS:{str(err)[:80]}")
-
-            page.on("request", on_request)
-            page.on("response", on_response)
-            page.on("pageerror", on_pageerror)
-            try:
-                resp = page.goto(
-                    iframe_url,
-                    referer=DEFAULT_REFERER,
-                    wait_until="domcontentloaded",
-                    timeout=25000,
-                )
-                goto_status = resp.status if resp else None
-                elapsed = 0
-                clicked = False
-                while not m3u8_found and elapsed < max_wait_ms:
-                    if elapsed >= 3500 and not clicked:
-                        try:
-                            page.mouse.click(640, 360)
-                        except Exception:
-                            pass
-                        clicked = True
-                    page.wait_for_timeout(500)
-                    elapsed += 500
-            except Exception as e:
-                print(f"  ✗ [{idx}/{len(candidatos)}] {item['name']}: {e}")
-            finally:
-                try:
-                    title = page.title() if not m3u8_found else ""
-                except Exception:
-                    title = ""
-                page.close()
-
-            if m3u8_found:
-                stream_url = m3u8_found[0]
-                print(f"  ✓ [{idx}/{len(candidatos)}] {item['name']}")
-                resueltos.append({
-                    **item,
-                    "url": stream_url,
-                    "referer": f"{embed_origin}/",
-                    "origin": embed_origin,
-                })
-            else:
-                diag = f"status={goto_status}"
-                if title:
-                    diag += f", title={title!r}"
-                if diag_errors:
-                    diag += f", errors={diag_errors[:3]}"
-                print(f"  - [{idx}/{len(candidatos)}] Sin .m3u8: {item['name']} ({diag})")
-
-            # Pausa breve para reducir riesgo de rate-limit
-            time.sleep(0.6)
-
-        browser.close()
-
-    return resueltos
-
-
-def generar_lista_m3u(canales, archivo_salida=OUTPUT_M3U):
-    """Genera el archivo lista_wdtv.m3u con directivas #EXTVLCOPT de Referer/Origin."""
-    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    lines = [
-        "#EXTM3U",
-        f"# WDTV.APP Channels & Live Events - {timestamp}",
-        f"# Canales activos: {len(canales)}",
-        "",
-    ]
-
-    ordenados = sorted(canales, key=lambda c: (c["group"], c["name"]))
-    grupo_actual = None
-
-    for c in ordenados:
-        if c["group"] != grupo_actual:
-            grupo_actual = c["group"]
-            lines.append(f"\n# -------- {grupo_actual.upper()} --------")
-
-        tvg_id = f"ppv-{c['id']}"
-        logo_attr = f' tvg-logo="{c["logo"]}"' if c.get("logo") else ""
-        lines.append(
-            f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{c["name"]}"{logo_attr} '
-            f'group-title="{c["group"]}",{c["name"]}'
-        )
-        lines.append(f'#EXTVLCOPT:http-referrer={c["referer"]}')
-        lines.append(f'#EXTVLCOPT:http-origin={c["origin"]}')
-        lines.append(c["url"])
-
-    with open(archivo_salida, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
-
-    tamano = os.path.getsize(archivo_salida)
-    print(f"\n✓ Archivo '{archivo_salida}' generado: {len(canales)} canales ({tamano:,} bytes)")
+def mostrar_eventos(eventos):
+    """Print event metadata without opening embeds or resolving media URLs."""
+    print(f"\nEventos encontrados: {len(eventos)}")
+    for index, event in enumerate(eventos, 1):
+        print(f"\n{index}. {event.get('title') or '(Sin título)'}")
+        print(f"   ID: {event.get('id') or '-'}")
+        print(f"   Categoría: {event.get('category') or '-'}")
+        print(f"   Inicio: {event.get('starts_at') or '-'}")
+        print(f"   Fin: {event.get('ends_at') or '-'}")
+        if event.get("poster"):
+            print(f"   Poster: {event['poster']}")
 
 
 def main():
-    print("=" * 60)
-    print("Script de Actualización de Canales WDTV.APP")
-    print("=" * 60)
-
-    logos_dict = cargar_diccionario_logos()
-    categorias = obtener_streams_api()
-    if not categorias:
-        print("✗ No se pudo obtener el listado de streams desde la API de WDTV.")
-        if os.path.exists(OUTPUT_M3U):
-            print(f"  (Se mantiene '{OUTPUT_M3U}' anterior sin cambios).")
-            return True
+    eventos = obtener_eventos()
+    if eventos is None:
+        print("✗ No se pudieron obtener los eventos de WDTV.")
         return False
 
-    candidatos = recolectar_candidatos(categorias, logos_dict)
-    print(f"Canales/eventos activos o próximos detectados: {len(candidatos)}")
-
-    resueltos = resolver_m3u8_playwright(candidatos)
-    if not resueltos:
-        print("\n✗ No se pudieron resolver enlaces .m3u8 válidos.")
-        if os.path.exists(OUTPUT_M3U):
-            print(f"  (Se mantiene '{OUTPUT_M3U}' anterior sin cambios).")
-            return True
-        return False
-
-    generar_lista_m3u(resueltos)
+    mostrar_eventos(eventos)
     return True
 
 
 if __name__ == "__main__":
-    ok = main()
-    sys.exit(0 if ok else 1)
+    sys.exit(0 if main() else 
+
